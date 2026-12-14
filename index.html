@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Y si tu futuro está en la información?</title>
+  <meta name="description" content="Descubre si la Bibliotecología podría ser tu camino. 24 preguntas, sin registro.">
+  <!-- Vista previa al compartir: cambia TU-USUARIO y TU-REPOSITORIO por tu dirección real -->
+  <meta property="og:title" content="¿Y si tu futuro está en la información?">
+  <meta property="og:description" content="Descubre si la Bibliotecología podría ser tu camino.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPOSITORIO/images/vista-previa.png">
+  <meta name="theme-color" content="#3446F0">
+  <link rel="icon" href="images/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <img data-logo src="images/logo-cbc.svg" alt="Logotipo del Colegio de Bibliotecarios de Chile">
+  </header>
+
+  <main>
+    <!-- ============ INICIO ============ -->
+    <section id="inicio" class="pantalla">
+      <div class="portada">
+        <div class="ancho portada-grid">
+          <div>
+            <h1 tabindex="-1">¿Y si tu futuro está en la información?</h1>
+            <p class="bajada">Descubre si la Bibliotecología podría ser tu camino.</p>
+            <button type="button" class="boton principal" data-empezar>Empezar el cuestionario</button>
+            <p class="nota">24 preguntas de un solo toque, unos 3 minutos. Sin registro y sin respuestas malas.</p>
+            <p id="admision" class="admision" hidden></p>
+          </div>
+          <img class="ilustracion" src="images/portada.svg" alt="Tres jóvenes leyendo, investigando en un notebook y compartiendo hallazgos entre libros y datos">
+        </div>
+        <div class="repisa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="ancho bloque">
+        <h2>No es solo ordenar libros</h2>
+        <p class="intro">Quienes estudian Bibliotecología trabajan para que la información se pueda encontrar, entender y usar.</p>
+        <div class="escenas">
+          <figure><img src="images/investigar.svg" alt="Joven investigando con una lupa gigante entre documentos"><figcaption>Investigar y contrastar fuentes</figcaption></figure>
+          <figure><img src="images/tecnologia.svg" alt="Joven trabajando con un computador, datos y repositorios"><figcaption>Trabajar con datos y plataformas</figcaption></figure>
+          <figure><img src="images/cultura.svg" alt="Grupo de jóvenes en una actividad cultural de lectura"><figcaption>Activar cultura y lectura</figcaption></figure>
+        </div>
+        <p class="acciones">
+          <button type="button" class="boton principal" data-empezar>Quiero descubrirlo</button>
+          <button type="button" class="boton" id="whatsapp-inicio">Invitar por WhatsApp</button>
+          <button type="button" class="boton" data-copiar>Copiar enlace</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ CUESTIONARIO ============ -->
+    <section id="cuestionario" class="pantalla" hidden>
+      <div class="ancho angosto">
+        <p id="contador" class="contador"></p>
+        <progress id="progreso" aria-labelledby="contador"></progress>
+        <h2 id="pregunta" tabindex="-1"></h2>
+        <p id="ayuda" class="ayuda" aria-live="polite"></p>
+        <div id="alternativas" class="alternativas" role="group" aria-labelledby="pregunta"></div>
+        <div class="navegacion">
+          <button type="button" class="boton" id="anterior">Anterior</button>
+          <button type="button" class="boton principal" id="siguiente">Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTADOS ============ -->
+    <section id="resultados" class="pantalla" hidden>
+      <div class="franja">
+        <div class="ancho">
+          <h1 id="titulo-resultado" tabindex="-1"></h1>
+          <p id="resumen"></p>
+        </div>
+      </div>
+      <div class="ancho bloque">
+        <h2>Tu mapa de afinidades</h2>
+        <div class="mapa">
+          <div id="radar"></div>
+          <ol id="barras"></ol>
+        </div>
+        <p class="nota-mapa">Las barras muestran cuántas veces elegiste cada dimensión. Comparan tus intereses entre sí: no son una nota ni miden tu capacidad.</p>
+
+        <h2>Lo que podría interesarte</h2>
+        <div id="interpretacion" class="fichas"></div>
+
+        <h2>Áreas que podrías explorar</h2>
+        <ul id="mis-areas" class="lista-areas"></ul>
+
+        <h2>Comparte tu resultado</h2>
+        <div class="compartir">
+          <img id="previa" alt="Vista previa de tu tarjeta con tus principales afinidades">
+          <div>
+            <fieldset>
+              <legend>Formato de la tarjeta</legend>
+              <label><input type="radio" name="formato" value="post" checked> Publicación</label>
+              <label><input type="radio" name="formato" value="historia"> Historia</label>
+            </fieldset>
+            <p class="acciones">
+              <button type="button" class="boton principal" id="descargar">Descargar tarjeta</button>
+              <button type="button" class="boton" id="compartir-tarjeta">Compartir tarjeta</button>
+              <button type="button" class="boton" id="whatsapp">Enviar resultado por WhatsApp</button>
+              <button type="button" class="boton" id="facebook">Publicar enlace en Facebook</button>
+              <button type="button" class="boton" data-compartir>Compartir cuestionario</button>
+              <button type="button" class="boton" data-copiar>Copiar enlace</button>
+            </p>
+            <p>Para Instagram: usa «Compartir tarjeta» en el celular, o descárgala y súbela a tu historia o publicación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="informacion">
+        <div class="ancho bloque">
+          <h2>¿Qué estudia la Bibliotecología y Ciencia de la Información?</h2>
+          <p class="intro">Estudia cómo se crea, organiza, preserva, busca y comparte la información, y cómo las personas la usan para aprender, decidir y participar. Combina tecnología, gestión, cultura, investigación y trabajo con comunidades.</p>
+          <p class="intro destacado">No necesitas saber hacer todo esto antes de entrar. La formación profesional existe justamente para desarrollar esas habilidades.</p>
+          <h3 class="subtitulo">Dónde puede trabajar una bibliotecóloga o un bibliotecólogo</h3>
+          <ul id="todas-las-areas" class="rejilla"></ul>
+
+          <h3 class="subtitulo">Dónde estudiar en Chile</h3>
+          <ul class="universidades">
+            <li><a href="https://www.utem.cl/carreras/bibliotecologia-y-documentacion/" target="_blank" rel="noopener">Bibliotecología y Documentación, UTEM (Santiago)</a></li>
+            <li><a href="https://www.upla.cl/admision/carreras-profesionales/facultad-de-ciencias-sociales/bibliotecologia/" target="_blank" rel="noopener">Bibliotecología, Universidad de Playa Ancha (Valparaíso)</a></li>
+            <li><a href="https://www.uahurtado.cl/carreras/gestion-de-informacion-bibliotecologia-y-archivistica/" target="_blank" rel="noopener">Gestión de Información, Bibliotecología y Archivística, Universidad Alberto Hurtado</a></li>
+            <li><a href="https://www.uniacc.cl/facultad-de-administracion/bibliotecologia-y-gestion-de-la-informacion/" target="_blank" rel="noopener">Bibliotecología y Gestión de la Información, UNIACC (programa especial en línea)</a></li>
+          </ul>
+          <p>Revisa vacantes, requisitos y admisión vigente en cada institución. Listado de referencia: <a href="https://bibliotecarios.cl/donde-estudiar/" target="_blank" rel="noopener">Colegio de Bibliotecarios de Chile</a>.</p>
+          <p class="acciones"><button type="button" class="boton principal" data-empezar>Responder otra vez</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ancho">
+      <p>Este cuestionario es una herramienta de orientación y difusión. No es un examen de admisión, una evaluación psicológica ni un test de aptitud validado.</p>
+      <p>No pide registro ni guarda o envía tus respuestas.</p>
+    </div>
+  </footer>
+
+  <div id="aviso" role="status"></div>
+  <noscript><p class="ancho">Activa JavaScript para responder el cuestionario.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
